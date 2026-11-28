@@ -29,7 +29,7 @@ pages that need an unattended sweep; a plain fetch is used wherever it actually 
 | `survey-site-surface` | Exploratory only: walks the nav and network calls, short-lists pages worth wrapping, waits for your picks |
 | `observe-page` | Walks the pages with network capture on; writes an observation note per surface |
 | `map-site-api` | Records the JSON endpoints worth depending on, with a canary field each |
-| `session-keepalive` | Detects a lapsed session; bounded keep-alive ping while the session is being driven (`templates/keepalive_cdp.py` for CDP browsers, in-page timer for `claude-in-chrome`) |
+| `session-keepalive` | **First move after sign-in**: find the idle timer, prove a nudge resets it, start a heartbeat, before any exploring. Detects a lapsed session; bounded keep-alive ping while the session is being driven (`templates/keepalive_cdp.py` for CDP browsers, in-page timer for `claude-in-chrome`) |
 | `propose-site-skills` | Ranked candidate roster — **stops for per-line approval** |
 | `write-site-profile` | Every volatile fact in one JSON file |
 | `author-durable-skill` | Writes an approved skill against the durability doctrine |

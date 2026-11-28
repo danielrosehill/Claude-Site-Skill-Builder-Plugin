@@ -10,6 +10,10 @@ Run the pipeline, stopping where each skill says to stop:
 1. `site-recon-intake` — target, directed URL list or exploratory brief, account
    posture, constraints, target repo, private workspace.
 2. `pick-browser-route` — prove the route on one page before building on it.
+2a. **Session timer, before any exploring.** As soon as the user is signed in, run
+   `session-keepalive` → "First move": find the idle timer, prove a nudge resets it,
+   start the heartbeat. Only then walk the site. A lockout mid-survey costs the user
+   another sign-in (often with a one-time code) every 15-20 minutes.
 3. `survey-site-surface` — **exploratory brief only**: walk the nav and network
    calls, short-list pages, and wait for the user's picks. Skip for a directed URL list.
 4. `observe-page` — walk the page list with network capture on; one observation
@@ -22,8 +26,8 @@ Run the pipeline, stopping where each skill says to stop:
 9. `publication-gate` — classify the whole diff before the first commit.
 10. `close-out-session` — stop keep-alives, close the agent's tabs, push, report.
 
-Throughout: pace and challenges per `references/anti-bot-posture.md`; if the session
-lapses, `session-keepalive`.
+Throughout: pace and challenges per `references/anti-bot-posture.md`; keep the heartbeat
+from step 2a running; if the session lapses anyway, `session-keepalive` → Detect it.
 
 If the target plugin repo does not exist, hand off to
 `create-plugins:new-claude-plugin` to scaffold and register it, then return.

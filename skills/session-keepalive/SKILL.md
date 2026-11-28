@@ -5,6 +5,28 @@ description: Detect a signed-in session timing out mid-build or mid-run, and kee
 
 # Session timeout detection and keep-alive
 
+## First move: before exploring anything
+
+Run this the moment the user is signed in, **before** surveying or observing any page.
+Exploring takes longer than most idle timeouts, and every lockout makes the user sign in
+again (often with a one-time code). Order:
+
+1. **Find the timer.** In the signed-in tab, look for client idle state (for Angular
+   `@ng-idle`: `localStorage['ng2Idle.main.expiry']`, `ng2Idle.main.idling`), then grep the
+   loaded bundles for `setIdle(`, `setTimeout(`, `keepalive.interval(`, idle/session timeout
+   constants and a keep-alive URL in the app config. Note: idle seconds, grace/warning
+   seconds, whether a warning modal exists and which button continues the session, and
+   what the server keep-alive needs (some only ping if there was real input recently).
+2. **Prove a nudge resets it.** A real input event (a `computer` hover over a
+   non-interactive heading) and re-read the clock. Record what worked, including quirks
+   (e.g. the first hover after a pause not registering, so hover twice at two points).
+3. **Start the heartbeat**: a background timer at well under the idle limit that
+   re-invokes the agent to read the clock and nudge. Keep it running for the whole build.
+4. Write the facts into the profile's `session` block, then start exploring.
+
+If no timer can be found, measure it: note the time of the last input and check the
+identity signal at intervals, and run the heartbeat anyway at a conservative 5 minutes.
+
 Some apps sign the user out after a few minutes idle. A build that pauses to write
 notes, or a skill run that waits on the user, comes back to a login wall. If it's
 missed, every observation after that point is of the login page.
