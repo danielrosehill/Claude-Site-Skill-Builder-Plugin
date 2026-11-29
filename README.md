@@ -86,6 +86,11 @@ and any findings. → `references/repo-layout.md`
 claude plugins install site-skill-builder@danielrosehill
 ```
 
+## Complementary plugins
+
+- [`browser-data-capture`](https://github.com/danielrosehill/Claude-Browser-Data-Capture-Plugin): Streamline programmatic data ingestion against sites and apps that don't ship a documented API — capture network…
+- [`unofficial-mcp-builder`](https://github.com/danielrosehill/Unofficial-MCP-Builder-Plugin): Author and maintain unofficial MCP servers for third-party APIs that don't ship one
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
