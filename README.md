@@ -77,7 +77,7 @@ and any findings. → `references/repo-layout.md`
   build from it.
 - **`create-plugins`** — scaffolds and registers the plugin repo itself. This
   plugin fills a repo; it does not create one.
-- **`userscript-development`** — same browser-driven authoring shape, different
+- **`user-scripts`** — same browser-driven authoring shape, different
   artefact (Tampermonkey userscripts).
 
 ## Installation
@@ -89,7 +89,7 @@ claude plugins install site-skill-builder@danielrosehill
 ## Complementary plugins
 
 - [`browser-data-capture`](https://github.com/danielrosehill/Claude-Browser-Data-Capture-Plugin): Streamline programmatic data ingestion against sites and apps that don't ship a documented API — capture network…
-- [`unofficial-mcp-builder`](https://github.com/danielrosehill/Unofficial-MCP-Builder-Plugin): Author and maintain unofficial MCP servers for third-party APIs that don't ship one
+- [`mcp-development`](https://github.com/danielrosehill/Unofficial-MCP-Builder-Plugin): Author and maintain unofficial MCP servers for third-party APIs that don't ship one
 
 ## License
 
